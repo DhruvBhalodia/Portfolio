@@ -1,28 +1,31 @@
 import React from "react"
 import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
-import Expertise from "./components/Expertise"
-import TimelineSection from "./components/TimelineSection"
-import ProjectsSection from "./components/ProjectsSection"
-import CertificatesSection from './components/CertificatesSection';
-import AboutMe from './components/AboutMe';
-import CodingAchievements from './components/CodingAchievements';
+import Services from "./components/Services"
+import Work from "./components/Work"
+import Experience from "./components/Experience"
+import AboutMe from "./components/AboutMe"
+import Faq from "./components/Faq"
+import Contact from "./components/Contact"
 import Footer from "./components/Footer"
-import "./App.css"
 
 function App() {
   return (
-    <div>
+    <>
+      <a className="skip" href="#main">Skip to main content</a>
       <Navbar />
-      <Hero />
-      <AboutMe />
-      <TimelineSection />
-      <ProjectsSection />
-      <Expertise />
-      <CertificatesSection />
-      <CodingAchievements />
+      <main id="main">
+        <Hero />
+        <Services />
+        <Work />
+        <Experience />
+        <AboutMe />
+        <Faq />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   )
 }
+
 export default App

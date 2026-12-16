@@ -1,47 +1,32 @@
-import React from 'react';
-import { Chip } from '@mui/material';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser, faHeart, faLightbulb, faStar, faRocket, faPalette } from '@fortawesome/free-solid-svg-icons';
-import './AboutMe.css';
+import React from "react"
+import Reveal from "./Reveal"
+import { Tags } from "./Lists"
+import { CODECHEF, LEETCODE, RESUME } from "../links"
 
-const facts = [
-  "Machine Learning Engineer",
-  "Data Scientist",
-  "Full Stack Java Developer",
-  "MERN Stack Developer",
-  "Competitive Programmer",
-  "Software Engineer"
-];
+const skills = [
+  ["LLM applications", ["LangChain", "LangGraph"]],
+  ["Backend and front end", ["Python", "TypeScript", "JavaScript", "Java", "FastAPI", "Node.js", "Express", "Spring Boot", "React"]],
+  ["Data and infrastructure", ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Kafka", "AWS", "Docker", "Kubernetes", "Linux", "CI/CD"]],
+  ["Deep learning and ML", ["PyTorch", "TensorFlow", "YOLO", "U-Net", "OpenCV", "scikit-learn", "Hugging Face"]],
+]
 
-function AboutMe() {
-  return (
-    <section id="aboutme">
-      <div className="aboutme-background">
-        <div className="floating-icons">
-          <FontAwesomeIcon icon={faHeart} className="floating-icon icon-1" />
-          <FontAwesomeIcon icon={faLightbulb} className="floating-icon icon-2" />
-          <FontAwesomeIcon icon={faStar} className="floating-icon icon-3" />
-          <FontAwesomeIcon icon={faRocket} className="floating-icon icon-4" />
-          <FontAwesomeIcon icon={faPalette} className="floating-icon icon-5" />
-        </div>
-      </div>
-      <div className="aboutme-container">
-        <div className="aboutme-header">
-          <h1>About Me</h1>
-        </div>
-        <div className="aboutme-card">
-          <p>
-          I'm Dhruv Bhalodia, a final-year student at IIIT Vadodara – ICD with a background in Computer Science and Engineering. My focus lies in Machine Learning, Data Science, and Full Stack Development. I am passionate about solving real world problems using technology and I am always eager to learn new things.
-          </p>
-          <div className="aboutme-facts">
-            {facts.map((fact, i) => (
-              <span className="aboutme-chip" key={i}>{fact}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const AboutMe = () => (
+  <section className="section" id="about">
+    <div className="container about">
+      <Reveal>
+        <p className="eyebrow">About</p>
+        <h2>One engineer for the whole project</h2>
+        <p>I build software end to end: the interface, the API, the AI feature or model, and the deployment. You can hand the whole project to one person instead of coordinating three.</p>
+        <p>I lead a team at Trixon Tech, and before that I did three internships across AI, data and full-stack work. Deep learning is the area I know in most depth, so I can also help when an off-the-shelf model isn’t enough.</p>
+        <p>You get a clear plan before I start, short written updates as I go, and code in your repository with a README your team can follow.</p>
+        <p>I have a B.Tech in Computer Science and Engineering from IIIT Vadodara (2022 to 2026), where I was secretary of the Coding Club. I reached a 1949 rating on <a className="text-link" href={LEETCODE} target="_blank" rel="noopener noreferrer">LeetCode</a> and a peak of 1840 (4-star) on <a className="text-link" href={CODECHEF} target="_blank" rel="noopener noreferrer">CodeChef</a>.</p>
+        <div className="actions"><a className="btn btn--ghost" href={RESUME} target="_blank" rel="noopener noreferrer">View resume (PDF)</a></div>
+      </Reveal>
+      <Reveal as="dl" className="skills">
+        {skills.map(([group, items]) => <div key={group}><dt>{group}</dt><dd><Tags items={items} /></dd></div>)}
+      </Reveal>
+    </div>
+  </section>
+)
 
-export default AboutMe;
+export default AboutMe

@@ -1,0 +1,7 @@
+export const EMAIL = "dhruvbhalodia0204@gmail.com"
+export const GITHUB = "https://github.com/dhruv-bhalodia"
+export const LINKEDIN = "https://www.linkedin.com/in/dhruv-bhalodia/"
+export const NPM = "https://www.npmjs.com/package/nodox-cli"
+export const LEETCODE = "https://leetcode.com/u/Dhruv_Bhalodia/"
+export const CODECHEF = "https://www.codechef.com/users/dhruvbhalodia0"
+export const RESUME = "/Dhruv_Bhalodia_Resume.pdf"

@@ -1,140 +1,78 @@
-import React, { useState, useEffect, useRef } from "react"
-import { FaBars, FaTimes } from 'react-icons/fa'
+import React, { useEffect, useRef, useState } from "react"
+import Icon from "./Icon"
 
-import "./Navbar.css"
-
-const navLinks = [
-  { label: "Home", to: "#hero" },
-  { label: "About Me", to: "#aboutme" },
-  { label: "Career", to: "#career" },
-  { label: "Projects", to: "#projects" },
-  { label: "Expertise", to: "#expertise" },
-  { label: "Certificates", to: "#certificates" },
-  { label: "Achievements", to: "#coding-achievements" }
+const sections = [
+  ["services", "Services"],
+  ["work", "Work"],
+  ["experience", "Experience"],
+  ["about", "About"],
+  ["contact", "Contact"],
 ]
 
-function Navbar() {
-  const [navColour, setNavColour] = useState(false)
-  const [activeSection, setActiveSection] = useState("#hero")
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const navbarRef = useRef(null)
-  
-  // Handle scroll effect
+const toggleTheme = () => {
+  const root = document.documentElement
+  const next = root.dataset.theme === "dark" ? "light" : "dark"
+  root.dataset.theme = next
+  try { localStorage.setItem("theme", next) } catch (e) { /* applies to this visit only */ }
+}
+
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState("")
+  const nav = useRef(null)
+  const burger = useRef(null)
+
   useEffect(() => {
-    const onScroll = () => {
-      setNavColour(window.scrollY >= 20)
-      
-      // Get all sections
-      const sections = navLinks.map(link => {
-        const element = document.querySelector(link.to)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          return {
-            id: link.to,
-            top: rect.top,
-            bottom: rect.bottom
-          }
-        }
-        return null
-      }).filter(Boolean)
-      
-      // Find the current section
-      const current = sections.find(section => 
-        section.top <= 100 && section.bottom > 100
-      )
-      
-      if (current) {
-        setActiveSection(current.id)
-      }
-    }
-    
-    window.addEventListener("scroll", onScroll)
-    onScroll() // Call once to set initial state
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  // Close menu when clicking outside
+  // Highlight the section in view
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (navbarRef.current && !navbarRef.current.contains(event.target)) {
-        setIsMobileMenuOpen(false)
-      }
-    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id) })
+    }, { rootMargin: "-45% 0px -54% 0px" })
+    document.querySelectorAll("main section[id]").forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [])
 
-    // Add event listener when menu is open
-    if (isMobileMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside)
-      document.body.style.overflow = 'hidden' // Prevent scrolling when menu is open
-    } else {
-      document.body.style.overflow = 'auto' // Re-enable scrolling when menu is closed
+  // Close the mobile menu on Escape or a tap outside it
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === "Escape") { setOpen(false); burger.current.focus() }
     }
-
+    const onClick = (e) => { if (!nav.current.contains(e.target)) setOpen(false) }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("click", onClick)
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-      document.body.style.overflow = 'auto' // Ensure scroll is re-enabled on unmount
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("click", onClick)
     }
-  }, [isMobileMenuOpen])
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(prev => !prev)
-  }
-
-  const handleNavLinkClick = (to) => {
-    setActiveSection(to)
-    setIsMobileMenuOpen(false)
-    document.body.style.overflow = 'auto' // Re-enable scrolling after navigation
-  }
+  }, [open])
 
   return (
-    <nav 
-      ref={navbarRef}
-      className={`navbar ${navColour ? 'sticky' : ''} ${isMobileMenuOpen ? 'menu-open' : ''}`}
-    >
-      <div className="navbar-container">
-        <button 
-          className="navbar-toggle" 
-          onClick={toggleMobileMenu}
-          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isMobileMenuOpen}
-        >
-          {isMobileMenuOpen ? (
-            <FaTimes className="hamburger-icon" />
-          ) : (
-            <FaBars className="hamburger-icon" />
-          )}
-        </button>
-        
-        <ul className={`navbar-links ${isMobileMenuOpen ? 'show' : ''}`}>
-          {navLinks.map((link, index) => (
-            <li key={link.to}>
-              <a 
-                href={link.to} 
-                className={activeSection === link.to ? "active" : ""}
-                onClick={(e) => {
-                  e.preventDefault()
-                  const target = document.querySelector(link.to)
-                  if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' })
-                    handleNavLinkClick(link.to)
-                  }
-                }}
-              >
-                {link.label}
-              </a>
-            </li>
+    <header ref={nav} className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
+      <div className="container nav__in">
+        <a className="brand" href="#top">Dhruv Bhalodia</a>
+        <nav className="nav__links" id="menu" aria-label="Main">
+          {sections.map(([id, label]) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined} onClick={() => setOpen(false)}>{label}</a>
           ))}
-        </ul>
+        </nav>
+        <button className="theme" type="button" aria-label="Switch between light and dark mode" onClick={toggleTheme}>
+          <Icon name="moon" className="moon" />
+          <Icon name="sun" className="sun" />
+        </button>
+        <a className="btn btn--primary" href="#contact">Hire me</a>
+        <button ref={burger} className="burger" type="button" aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+          <span /><span />
+        </button>
       </div>
-      
-      <div 
-        className={`mobile-menu-overlay ${isMobileMenuOpen ? 'show' : ''}`} 
-        onClick={toggleMobileMenu}
-        role="button" 
-        tabIndex="0"
-        onKeyDown={(e) => e.key === 'Enter' && toggleMobileMenu()}
-        aria-label="Close menu"
-      />
-    </nav>
+    </header>
   )
 }
 
