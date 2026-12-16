@@ -10,6 +10,7 @@
   --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
   --nav: 72px;
+  --h2: clamp(1.9rem, 3.4vw, 2.7rem);
 
   color-scheme: light;
   --bg: #f6f5f1;
@@ -60,7 +61,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); line-height: 1.07; letter-spacing: -.015em; }
-h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+h2 { font-size: var(--h2); }
 h3 { font-size: 1.6rem; }
 p { color: var(--ink-2); text-wrap: pretty; }
 .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 56ch; }
@@ -183,6 +184,8 @@ pre mark { display: inline-block; min-width: 100%; margin-inline: -1.25rem; padd
 .skills div { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
 .skills div:first-child { padding-top: 0; }
 .skills dt { font-weight: 600; margin-bottom: .7rem; }
+/* Side by side, the first skill group sits on the same line as the heading, below the small label */
+@media (min-width: 961px) { .skills { margin-top: calc(1.66rem + .87 * var(--h2)); } }
 
 /* FAQ */
 .faq { max-width: 720px; margin-inline: auto; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
